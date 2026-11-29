@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your 1 Rep Max Calculator — калькулятор разового максимума</title>
+<meta name="description" content="Калькулятор разового максимума (1ПМ) для жима лёжа, приседа, становой, подтягиваний, брусьев и других движений: формулы по повторам, RPE и персональная калибровка.">
+<meta name="theme-color" content="#0e1013">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="simple">
+<header class="top">
+  <a class="brand" href="#">
+    <img src="icons/icon.svg" alt="" width="40" height="40">
+    <span><strong>Your 1 Rep Max Calculator</strong><small>Калькулятор разового максимума</small></span>
+  </a>
+  <div class="toggles">
+    <div class="seg" id="unitSeg" role="group" aria-label="Единицы"><button type="button" data-v="kg">кг</button><button type="button" data-v="lb">lb</button></div>
+    <div class="seg" id="modeSeg" role="group" aria-label="Режим"><button type="button" data-v="simple">Простой</button><button type="button" data-v="expert">Эксперт</button></div>
+  </div>
+</header>
+
+<main>
+  <aside class="intro" id="intro">
+    <p><b>Чем этот калькулятор отличается.</b> Большинство калькуляторов 1ПМ копируют друг друга. Этот показывает, насколько точен расчёт (точнее формул пока не существует), и уточняет его по вашим реальным тестам.</p>
+    <button type="button" class="x" id="introClose" aria-label="Скрыть">✕</button>
+  </aside>
+
+  <section class="card">
+    <h2><span class="num">1</span>Движение</h2>
+    <div class="chips" id="moves" role="group" aria-label="Движение"></div>
+    <p class="note" id="moveNote"></p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>Профиль</h2>
+    <div class="grid" id="profile"></div>
+    <div class="grid">
+      <div class="field"><span class="lbl">Пол</span><div class="seg wide" id="sexSeg"><button type="button" data-v="m">Мужской</button><button type="button" data-v="f">Женский</button></div></div>
+      <div class="field"><span class="lbl">Уровень</span><div class="seg wide" id="levelSeg"><button type="button" data-v="novice">Новичок</button><button type="button" data-v="exp">Опытный</button></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>Подход</h2>
+    <form id="setForm" novalidate autocomplete="off">
+      <div class="field" id="bwModeField" hidden>
+        <span class="lbl">Как подтягиваетесь</span>
+        <div class="seg wide" id="bwModeSeg"><button type="button" data-v="added">С весом / без</button><button type="button" data-v="assist">В гравитроне</button></div>
+      </div>
+      <div class="grid">
+        <label class="field" id="bwField" hidden>
+          <span class="lbl">Вес тела сегодня</span>
+          <span class="inputu"><input id="bw" type="text" inputmode="decimal" placeholder="80"><em class="u">кг</em></span>
+        </label>
+        <label class="field">
+          <span class="lbl" id="wLabel">Вес снаряда</span>
+          <span class="inputu"><input id="w" type="text" inputmode="decimal" placeholder="100"><em class="u">кг</em></span>
+        </label>
+        <div class="field">
+          <span class="lbl">Повторы</span>
+          <div class="stepper">
+            <button type="button" data-d="-1" aria-label="Меньше">−</button>
+            <input id="r" type="text" inputmode="numeric" value="5" aria-label="Повторы">
+            <button type="button" data-d="1" aria-label="Больше">+</button>
+          </div>
+          <small class="hint" id="rHint"></small>
+        </div>
+        <label class="field" id="rpeField">
+          <span class="lbl">RPE — сколько оставалось в запасе</span>
+          <select id="rpe">
+            <option value="10">10 — отказ, больше ни одного</option>
+            <option value="9.5">9,5 — может, ещё один</option>
+            <option value="9">9 — один в запасе</option>
+            <option value="8.5">8,5 — 1–2 в запасе</option>
+            <option value="8">8 — два в запасе</option>
+            <option value="7.5">7,5 — 2–3 в запасе</option>
+            <option value="7">7 — три в запасе</option>
+            <option value="6.5">6,5 — 3–4 в запасе</option>
+            <option value="6">6 — четыре в запасе</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary" type="submit">Рассчитать</button>
+      <details class="tips">
+        <summary>Как правильно ввести подход</summary>
+        <p><b>Технический отказ</b> — последний повтор, сделанный по правилам движения. «Дожатые как угодно» повторы не считаются.</p>
+        <p><b>Первый тяжёлый подход</b> после разминки. Подходы на фоне усталости занижают 1ПМ.</p>
+        <p><b>RPE</b> — оценка тяжести по запасу: RPE 10 — отказ, RPE 8 — могли сделать ещё два. Надёжно при 1–6 повторах и RPE от 7.</p>
+        <p>Лучше всего 3–5 повторов: чем больше повторов, тем ниже точность.</p>
+      </details>
+    </form>
+  </section>
+
+  <section class="card result" id="result" hidden aria-live="polite"></section>
+  <div class="ad-slot" id="adResult" hidden><span>Место для рекламного блока</span></div>
+
+  <section class="card" id="historyCard">
+    <h2>История</h2>
+    <div id="history"></div>
+    <div class="row-btns">
+      <button type="button" class="ghost" id="exportBtn">Экспорт в файл</button>
+      <label class="ghost file-btn">Импорт из файла<input type="file" id="importFile" accept="application/json,.json" hidden></label>
+      <button type="button" class="ghost danger" id="clearBtn">Очистить историю</button>
+    </div>
+    <p class="note">Данные хранятся только в этом браузере. Экспорт — единственный способ сделать резервную копию.</p>
+  </section>
+
+  <section class="card info" id="how">
+    <h2>Как считаем</h2>
+    <p class="lead">Большинство калькуляторов 1ПМ копируют друг друга. Этот показывает, насколько точен расчёт (точнее формул пока не существует), и уточняет его по вашим реальным тестам.</p>
+    <p>Для каждого движения — свой набор формул «вес × повторы» и допустимый диапазон повторов. Основная формула выделена, остальные дают диапазон. Одиночка до отказа — это и есть 1ПМ, формулы не применяются.</p>
+    <p>Если подход был не до отказа, укажите RPE: расчёт пойдёт по таблице Tuchscherer (с интерполяцией по 0,5).</p>
+    <p>У разных людей при одном и том же проценте от максимума число повторов отличается примерно на 20 %. Поэтому главное для точности — <b>калибровка</b>: после реального теста 1ПМ введите результат, и калькулятор подстроит коэффициент k под вас (среднее по последним 3–5 тестам, пределы 0,85–1,20).</p>
+    <details id="sources">
+      <summary>Источники</summary>
+      <ul class="src">
+        <li>LeSuer et al. 1997, J Strength Cond Res 11(4):211–213</li>
+        <li>Ribeiro et al. 2024, Int J Strength Cond 4(1), <a href="https://doi.org/10.47206/ijsc.v4i1.327" target="_blank" rel="noopener">doi 10.47206/ijsc.v4i1.327</a></li>
+        <li>Shimano et al. 2006, J Strength Cond Res 20(4):819–823</li>
+        <li>Nuzzo et al. 2024, Sports Med 54(2):303–321, <a href="https://doi.org/10.1007/s40279-023-01937-7" target="_blank" rel="noopener">doi 10.1007/s40279-023-01937-7</a></li>
+        <li>Reynolds et al. 2006, J Strength Cond Res 20(3):584–592</li>
+        <li>Tuchscherer 2008; Zourdos et al. 2016 — RPE/RIR</li>
+        <li>Johnson et al. 2009, J Strength Cond Res 23(3):1022–1028</li>
+        <li>Coyne et al. 2015, J Aust Strength Cond 23(4):21–27</li>
+        <li>García-Ramos et al. 2019 — тяга к груди лёжа</li>
+        <li>Flores &amp; Redondo 2020, Int J Adv Res 8(4):901–905, <a href="https://doi.org/10.21474/IJAR01/10856" target="_blank" rel="noopener">doi 10.21474/IJAR01/10856</a></li>
+        <li>Marques et al. 2025, Sci Rep 15:26203, <a href="https://doi.org/10.1038/s41598-025-12166-5" target="_blank" rel="noopener">doi 10.1038/s41598-025-12166-5</a></li>
+        <li>Paes 2017; Saeterbakken &amp; Fimland 2013; Gundersen 2025 — пересчёт между вариантами (грубо)</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <a class="donate" id="donateLink" href="#" target="_blank" rel="noopener">♥ Поддержать проект на Boosty</a>
+  <button type="button" class="ghost" id="installBtn" hidden>Установить приложение</button>
+  <p>Расчёт — оценка, а не медицинская рекомендация. Проверяйте реальный максимум со страховкой.</p>
+  <p class="muted">get1repmax.com</p>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="js/config.js"></script>
+<script src="js/movements.js"></script>
+<script src="js/calc.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ads.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
